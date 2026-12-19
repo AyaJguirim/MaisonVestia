@@ -11,7 +11,10 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
-      "position": [0, 0],
+      "position": [
+        0,
+        0
+      ],
       "id": "882dd419-dbf7-46f0-b929-3fd15558c515",
       "name": "Webhook",
       "webhookId": "dad78363-4454-4008-b8af-52c5b3627106",
@@ -68,17 +71,23 @@
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
-      "position": [224, 0],
+      "position": [
+        224,
+        0
+      ],
       "id": "0d28746e-1c78-484a-901c-fa67dc68a7a6",
       "name": "If"
     },
     {
       "parameters": {
-        "jsCode": "const d = $json.body;\nconst rank = { Bronze: 1, Argent: 2, Or: 3 };\nconst promotion = (rank[d.new_tier] || 0) > (rank[d.old_tier] || 0);\n\nconst avantages = {\n  Bronze: \"l'accès au programme de fidélité MaisonVestia\",\n  Argent: \"une remise fidélité sur vos prochaines commandes\",\n  Or: \"notre remise fidélité maximale et un accès prioritaire à nos nouveautés\"\n};\n\nconst prenom = (d.name || \"cher client\").split(\" \")[0];\nconst sujet = promotion\n  ? `Félicitations ${prenom}, vous êtes maintenant niveau ${d.new_tier} !`\n  : `Votre niveau fidélité MaisonVestia : ${d.new_tier}`;\n\nconst html = `<p>Bonjour ${prenom},</p>\n<p>Bonne nouvelle : avec ${d.points} points, vous passez du niveau <b>${d.old_tier}</b> au niveau <b>${d.new_tier}</b> !</p>\n<p>Vos avantages : ${avantages[d.new_tier] || \"vos avantages fidélité\"}.</p>\n<p>Merci pour votre confiance,<br>L'équipe MaisonVestia</p>`;\n\nreturn { json: { ...d, promotion, sujet, html } };"
+        "jsCode": "const d = $json.body;\nconst rank = { Bronze: 1, Argent: 2, Or: 3 };\nconst promotion = (rank[d.new_tier] || 0) > (rank[d.old_tier] || 0);\n\nconst avantages = {\n  Bronze: \"l'accès au programme de fidélité MaisonVestia\",\n  Argent: \"une remise fidélité sur vos prochaines commandes\",\n  Or: \"notre remise fidélité maximale et un accès prioritaire à nos nouveautés\"\n};\n\nconst prenom = (d.name || \"cher client\").split(\" \")[0];\nconst sujet = promotion\n  ? `Félicitations ${prenom}, vous êtes maintenant niveau ${d.new_tier} !`\n  : `Votre niveau fidélité MaisonVestia : ${d.new_tier}`;\n\nconst html = `<p>Bonjour ${prenom},</p>\n<p>Bonne nouvelle : avec ${d.points} points, vous passez du niveau <b>${d.old_tier}</b> au niveau <b>${d.new_tier}</b> !</p>\n<p>Vos avantages : ${avantages[d.new_tier] || \"vos avantages fidélité\"}.</p>\n<p>Merci pour votre confiance,<br>L'équipe MaisonVestia</p>`;\n\nreturn { json: { ...d, promotion, sujet, html, avantage: avantages[d.new_tier] || \"vos avantages fidélité\" } };"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [448, -96],
+      "position": [
+        448,
+        -96
+      ],
       "id": "06602247-3b4f-4fc0-ade1-09a4f93fa486",
       "name": "Code in JavaScript"
     },
@@ -90,7 +99,10 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [1120, -96],
+      "position": [
+        912,
+        272
+      ],
       "id": "d302ef46-b8c8-4c87-b224-788e843e2c40",
       "name": "Respond to Webhook"
     },
@@ -104,13 +116,16 @@
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [448, 96],
+      "position": [
+        448,
+        96
+      ],
       "id": "07378c35-b1f0-413e-80fb-a0589b2cdf93",
       "name": "Respond to Webhook1"
     },
     {
       "parameters": {
-        "fromEmail": "noreply@maisonvestia.local",
+        "fromEmail": "jguirimaya24@gmail.com",
         "toEmail": "={{ $json.email }}",
         "subject": "={{ $json.sujet }}",
         "html": "={{ $json.html }}",
@@ -120,7 +135,10 @@
       },
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
-      "position": [672, -96],
+      "position": [
+        48,
+        272
+      ],
       "id": "0954e386-4b68-474d-989c-891b9b3ec490",
       "name": "Send an Email",
       "webhookId": "6ed09bd4-0c9f-4dc2-8ef9-521badb22189",
@@ -154,7 +172,10 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
-      "position": [896, -96],
+      "position": [
+        400,
+        272
+      ],
       "id": "66bbc394-6873-4ac2-b192-640815d1b24b",
       "name": "HTTP Request",
       "retryOnFail": true,
@@ -164,6 +185,54 @@
           "name": "Odoo API Bearer"
         }
       }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Tu es l'assistant de la boutique de vêtements MaisonVestia. Rédige le corps d'un e-mail en français pour le client {{ $json.name }} qui passe du niveau {{ $json.old_tier }} au niveau {{ $json.new_tier }} avec {{ $json.points }} points ({{ $json.promotion ? \"promotion\" : \"changement de niveau\" }}). Ton chaleureux et élégant, 3 à 4 phrases courtes, mentionne cet avantage : {{ $json.avantage }}. Réponds uniquement avec du HTML simple (balises <p> et <b>), sans markdown, sans objet, sans bloc de code."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "10444c1e-08e3-4770-a769-375bd8b2691c",
+      "name": "Message a model",
+      "retryOnFail": true,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XlWjzjKBodkcYl6v",
+          "name": "Gemini API"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const base = $('Code in JavaScript').item.json;\nconst g = $json;\nlet texte = g?.content?.parts?.[0]?.text\n  ?? g?.candidates?.[0]?.content?.parts?.[0]?.text\n  ?? g?.text ?? \"\";\ntexte = String(texte).replace(/```html|```/g, \"\").trim();\nconst ok = !g?.error && texte.length > 40 && texte.length < 1500\n  && !/<script|<iframe|javascript:/i.test(texte);\nreturn { json: { ...base, html: ok ? texte : base.html, source_message: ok ? \"gemini\" : \"modele\" } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        80
+      ],
+      "id": "fb436a77-d3e5-480c-8637-0cb294f8a306",
+      "name": "Choisir le message"
     }
   ],
   "pinData": {},
@@ -201,7 +270,7 @@
       "main": [
         [
           {
-            "node": "Send an Email",
+            "node": "Message a model",
             "type": "main",
             "index": 0
           }
@@ -229,6 +298,28 @@
           }
         ]
       ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Choisir le message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choisir le message": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -236,7 +327,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "112fb6c1-6e96-4fe8-9c39-dd4ad5d0544d",
+  "versionId": "ec68cc83-b4c8-4d58-a80b-011e476816f4",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "47f0b03ff01ca9de129e78f54291b16e89f8c21deb2b21603a6f7ad6d16eec68"
