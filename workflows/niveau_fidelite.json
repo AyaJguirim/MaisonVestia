@@ -1,0 +1,247 @@
+{
+  "name": "Changement de niveau fidélité",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "niveau-fidelite",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "id": "882dd419-dbf7-46f0-b929-3fd15558c515",
+      "name": "Webhook",
+      "webhookId": "dad78363-4454-4008-b8af-52c5b3627106",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hOo6IFljycXviFLc",
+          "name": "Webhook niveau fidelite"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "91cf69ed-d209-49c7-ba33-3db431b9a8eb",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "1d3b415d-88f1-4f14-b66b-affdb78de4b0",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "e064527a-dae8-49b7-b186-920ca4b3a61a",
+              "leftValue": "={{ $json.body.new_tier }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [224, 0],
+      "id": "0d28746e-1c78-484a-901c-fa67dc68a7a6",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $json.body;\nconst rank = { Bronze: 1, Argent: 2, Or: 3 };\nconst promotion = (rank[d.new_tier] || 0) > (rank[d.old_tier] || 0);\n\nconst avantages = {\n  Bronze: \"l'accès au programme de fidélité MaisonVestia\",\n  Argent: \"une remise fidélité sur vos prochaines commandes\",\n  Or: \"notre remise fidélité maximale et un accès prioritaire à nos nouveautés\"\n};\n\nconst prenom = (d.name || \"cher client\").split(\" \")[0];\nconst sujet = promotion\n  ? `Félicitations ${prenom}, vous êtes maintenant niveau ${d.new_tier} !`\n  : `Votre niveau fidélité MaisonVestia : ${d.new_tier}`;\n\nconst html = `<p>Bonjour ${prenom},</p>\n<p>Bonne nouvelle : avec ${d.points} points, vous passez du niveau <b>${d.old_tier}</b> au niveau <b>${d.new_tier}</b> !</p>\n<p>Vos avantages : ${avantages[d.new_tier] || \"vos avantages fidélité\"}.</p>\n<p>Merci pour votre confiance,<br>L'équipe MaisonVestia</p>`;\n\nreturn { json: { ...d, promotion, sujet, html } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [448, -96],
+      "id": "06602247-3b4f-4fc0-ade1-09a4f93fa486",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\":\"ok\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1120, -96],
+      "id": "d302ef46-b8c8-4c87-b224-788e843e2c40",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\":\"error\",\"message\":\"donnees invalides\"}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [448, 96],
+      "id": "07378c35-b1f0-413e-80fb-a0589b2cdf93",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@maisonvestia.local",
+        "toEmail": "={{ $json.email }}",
+        "subject": "={{ $json.sujet }}",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [672, -96],
+      "id": "0954e386-4b68-474d-989c-891b9b3ec490",
+      "name": "Send an Email",
+      "webhookId": "6ed09bd4-0c9f-4dc2-8ef9-521badb22189",
+      "retryOnFail": true,
+      "credentials": {
+        "smtp": {
+          "id": "CGUTbo8pjNc45WUr",
+          "name": "SMTP MaisonVestia"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/json/2/res.partner/message_post",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Odoo-Database",
+              "value": "maisonvestia"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  ids: [Number($('Code in JavaScript').item.json.partner_id)],\n  body: \"Niveau fidélité : \" + $('Code in JavaScript').item.json.old_tier + \" → \" + $('Code in JavaScript').item.json.new_tier + \". E-mail envoyé par n8n.\",\n  message_type: \"comment\",\n  subtype_xmlid: \"mail.mt_note\"\n} }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [896, -96],
+      "id": "66bbc394-6873-4ac2-b192-640815d1b24b",
+      "name": "HTTP Request",
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "LGqAjUCrTUVMW0Bt",
+          "name": "Odoo API Bearer"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "112fb6c1-6e96-4fe8-9c39-dd4ad5d0544d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "47f0b03ff01ca9de129e78f54291b16e89f8c21deb2b21603a6f7ad6d16eec68"
+  },
+  "nodeGroups": [],
+  "id": "HW6VvgjO7HYWw15c",
+  "tags": []
+}
