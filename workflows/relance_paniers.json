@@ -1,0 +1,278 @@
+{
+  "name": "Relance paniers",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "relance-paniers",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3991898d-9f1e-4396-b12f-fda83a76f4fe",
+      "name": "Webhook",
+      "webhookId": "62512463-ef88-428b-b17b-ad5efef74143",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tiu4TaRKMZnFVpty",
+          "name": "Webhook relance paniers"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/json/2/sale.order/search_read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Odoo-Database",
+              "value": "maisonvestia"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"domain\": [[\"is_abandoned_cart\", \"=\", true], [\"reminder_sent\", \"=\", false]],\n  \"fields\": [\"id\", \"name\", \"partner_id\", \"amount_total\", \"date_order\"]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "bb8fbfe3-2f6a-4f6f-b0c4-cc819011b4e0",
+      "name": "Paniers abandonnes",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "m4mFKyDFLA6rcBvC",
+          "name": "Odoo API Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/json/2/res.partner/read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Odoo-Database",
+              "value": "maisonvestia"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ids\": [{{ Array.isArray($json.partner_id) ? $json.partner_id[0] : $json.partner_id }}],\n  \"fields\": [\"name\", \"email\"]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "e71f5bd6-9bab-40cf-b371-f0c583fa34db",
+      "name": "Lire le client",
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "m4mFKyDFLA6rcBvC",
+          "name": "Odoo API Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "49ed3505-f522-4a73-99a2-87035e9ba6b4",
+              "leftValue": "={{ !!$json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "59ee6520-8733-4b2b-8ba6-17be7bd300f0",
+      "name": "Email present ?"
+    },
+    {
+      "parameters": {
+        "fromEmail": "sfaximaram5@gmail.com",
+        "toEmail": "={{ $json.email }}",
+        "subject": "=Votre panier MaisonVestia vous attend",
+        "emailFormat": "text",
+        "text": "=Bonjour {{ $json.name }},\n\nVous avez laissé des articles dans votre panier (commande {{ $('Paniers abandonnes').item.json.name }}, {{ $('Paniers abandonnes').item.json.amount_total }} TND).\nIls vous attendent sur MaisonVestia.\n\nÀ bientôt,\nL'équipe MaisonVestia",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "04bcf138-41fe-4dfc-8fee-687c03852f70",
+      "name": "Envoyer la relance",
+      "webhookId": "3066de3a-a455-4ca9-9e8e-fb7e8d83d339",
+      "retryOnFail": true,
+      "credentials": {
+        "smtp": {
+          "id": "m6RIjWBl21Vta4KQ",
+          "name": "SMTP MaisonVestia"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/json/2/sale.order/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Odoo-Database",
+              "value": "maisonvestia"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ids: [ $('Paniers abandonnes').item.json.id ], vals: { reminder_sent: true } }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1120,
+        -96
+      ],
+      "id": "2900d25e-cf0b-4efb-87ae-80f623c6c54d",
+      "name": "Marquer relance envoyee",
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "m4mFKyDFLA6rcBvC",
+          "name": "Odoo API Bearer"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Paniers abandonnes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paniers abandonnes": {
+      "main": [
+        [
+          {
+            "node": "Lire le client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire le client": {
+      "main": [
+        [
+          {
+            "node": "Email present ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email present ?": {
+      "main": [
+        [
+          {
+            "node": "Envoyer la relance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer la relance": {
+      "main": [
+        [
+          {
+            "node": "Marquer relance envoyee",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9859a0ae-33fc-4b0f-b4ef-49d2e72a1152",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bc7bd181027eddd073f7ee49bed23d3314255bd2e40a379a45264d8afcc8a29e"
+  },
+  "nodeGroups": [],
+  "id": "rQzWEQSuMOrelhD0",
+  "tags": []
+}
