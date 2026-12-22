@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="maisonvestia_chat_widget" inherit_id="website.layout">
+        <xpath expr="//body" position="inside">
+            <div id="maisonvestia-chat-widget" class="mv-chat-widget">
+                <button type="button" id="mv-chat-toggle" class="mv-chat-toggle">
+                    💬
+                </button>
+
+                <section id="mv-chat-panel" class="mv-chat-panel" aria-label="Discussion avec MaisonVestia" hidden="hidden">
+                    <header class="mv-chat-header">
+                        <strong>Assistant MaisonVestia</strong>
+                        <button type="button" id="mv-chat-close" aria-label="Fermer">×</button>
+                    </header>
+
+                    <div id="mv-chat-messages" class="mv-chat-messages" aria-live="polite">
+                        <p class="mv-chat-bot">Bonjour ! Comment puis-je vous aider ?</p>
+                    </div>
+
+                    <form id="mv-chat-form" class="mv-chat-form">
+                        <input id="mv-chat-input" type="text"
+                               placeholder="Écrivez votre message..."
+                               maxlength="2000" required="required"/>
+                        <button type="submit">Envoyer</button>
+                    </form>
+                </section>
+            </div>
+        </xpath>
+    </template>
+</odoo>
