@@ -6,7 +6,10 @@
     'license': 'LGPL-3',
     'depends': ['account', 'portal', 'mail'],
     'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
         'data/loyalty_tier_data.xml',
+        'views/loyalty_views.xml',
     ],
     'application': True,
     'installable': True,
