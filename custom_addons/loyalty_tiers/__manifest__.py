@@ -10,6 +10,7 @@
         'security/ir.model.access.csv',
         'data/loyalty_tier_data.xml',
         'views/loyalty_views.xml',
+        'views/portal_templates.xml',
     ],
     'application': True,
     'installable': True,
