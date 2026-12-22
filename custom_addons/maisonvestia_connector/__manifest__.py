@@ -6,7 +6,7 @@
     'author': 'MaisonVestia',
     'license': 'LGPL-3',
     'depends': ['base', 'mail', 'sale', 'website_sale'],
-    'data': [],
+    'data': ['data/ir_cron_data.xml'],
     'installable': True,
     'application': False,
 }
