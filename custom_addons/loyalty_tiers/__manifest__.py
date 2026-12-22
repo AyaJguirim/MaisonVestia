@@ -5,7 +5,9 @@
     'author': 'MaisonVestia',
     'license': 'LGPL-3',
     'depends': ['account', 'portal', 'mail'],
-    'data': [],
+    'data': [
+        'data/loyalty_tier_data.xml',
+    ],
     'application': True,
     'installable': True,
 }
