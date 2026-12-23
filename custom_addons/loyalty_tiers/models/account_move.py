@@ -12,28 +12,48 @@ class AccountMove(models.Model):
 
     def _invoice_paid_hook(self):
         res = super()._invoice_paid_hook()
-        self._add_loyalty_points()
+        self._sync_loyalty_points(allow_gain=True)
         return res
 
-    def _add_loyalty_points(self):
+    def _post(self, soft=True):
+        posted = super()._post(soft)
+        refunds = posted.filtered(lambda m: m.move_type == 'out_refund')
+        refunds.reversed_entry_id._sync_loyalty_points()
+        return posted
+
+    def button_draft(self):
+        res = super().button_draft()
+        self._sync_loyalty_points()
+        self.reversed_entry_id._sync_loyalty_points()
+        return res
+
+    def _sync_loyalty_points(self, allow_gain=False):
         Account = self.env['loyalty.account'].sudo()
         Transaction = self.env['loyalty.transaction'].sudo()
         for move in self.filtered(lambda m: m.move_type == 'out_invoice'):
-            points = int(move.amount_total_signed // 10)
-            if points <= 0:
+            lines = Transaction.search([('move_id', '=', move.id)])
+            current = sum(lines.mapped('points'))
+            target = 0
+            if move.state == 'posted':
+                refunds = move.reversal_move_ids.filtered(
+                    lambda r: r.state == 'posted' and r.move_type == 'out_refund')
+                net = move.amount_total_signed + sum(refunds.mapped('amount_total_signed'))
+                target = max(int(net // 10), 0)
+            delta = target - current
+            # Un gain n'est accordé qu'au paiement
+            if delta == 0 or (delta > 0 and not allow_gain):
                 continue
-            # Une seule attribution par facture
-            if Transaction.search_count([('move_id', '=', move.id), ('type', '=', 'earn')]):
-                continue
-            partner = move.partner_id.commercial_partner_id
-            account = Account.search([('partner_id', '=', partner.id)], limit=1)
+            account = lines.account_id[:1]
             if not account:
-                account = Account.create({'partner_id': partner.id})
+                partner = move.partner_id.commercial_partner_id
+                account = Account.search([('partner_id', '=', partner.id)], limit=1)
+                if not account:
+                    account = Account.create({'partner_id': partner.id})
             old_tier = account.tier_id.name or 'Bronze'
             Transaction.create({
                 'account_id': account.id,
-                'points': points,
-                'type': 'earn',
+                'points': delta,
+                'type': 'earn' if delta > 0 else 'cancel',
                 'move_id': move.id,
             })
             new_tier = account.tier_id.name
