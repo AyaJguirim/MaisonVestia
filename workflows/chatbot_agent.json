@@ -101,7 +101,10 @@
         -352
       ],
       "id": "0f2b466e-b3fd-4cb0-9dd6-25dafec35d0e",
-      "name": "AI Agent"
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -126,7 +129,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ reply: $('AI Agent').first().json.output }) }}",
+        "responseBody": "={{ JSON.stringify({ reply: $('AI Agent').first().json.output || \"Désolé, le service est momentanément indisponible. Réessayez dans une minute.\" }) }}",
         "options": {}
       },
       "type": "n8n-nodes-base.respondToWebhook",
@@ -375,7 +378,8 @@
           "id": "rPFTbnUeVTOGsYdC",
           "name": "MaisonVestia API Bearer"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -394,8 +398,8 @@
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.5,
       "position": [
-        640,
-        -144
+        1264,
+        -48
       ],
       "id": "fe09d7b7-8f24-4b21-86b8-81eb9f20510f",
       "name": "fidelite",
@@ -550,7 +554,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "094de862-6aa0-4ddc-900d-2d883ec99663",
+  "versionId": "ee4c1e77-1c03-4f6d-b59c-599fddada954",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "d6e5fc8bfddb4709876ab8c26d7324f2fe6be2bf067665dc69fef4ac260d0bef"
