@@ -132,8 +132,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        1424,
-        -224
+        1248,
+        -240
       ],
       "id": "93e20ee9-dd12-43af-9783-f428dd241770",
       "name": "Respond to Webhook1"
@@ -320,8 +320,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        976,
-        -208
+        784,
+        -352
       ],
       "id": "0bb7eddc-ed96-49d4-af7d-65b36a962de0",
       "name": "If1"
@@ -365,8 +365,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1200,
-        -304
+        1024,
+        -368
       ],
       "id": "a97f386d-ad74-4826-a283-330577263821",
       "name": "chatter",
@@ -374,6 +374,35 @@
         "httpHeaderAuth": {
           "id": "rPFTbnUeVTOGsYdC",
           "name": "MaisonVestia API Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Donne le solde de points et le niveau du client connecté",
+        "url": "=http://odoo:8069/loyalty_tiers/api/balance?partner_id={{ $('Webhook').first().json.body.partner_id || 0 }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        640,
+        -144
+      ],
+      "id": "fe09d7b7-8f24-4b21-86b8-81eb9f20510f",
+      "name": "fidelite",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IdmPWQ1C7NGtQj91",
+          "name": "Loyalty API Bearer"
         }
       }
     }
@@ -503,6 +532,17 @@
           }
         ]
       ]
+    },
+    "fidelite": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -510,7 +550,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "eaf703e0-a228-4db0-bbd6-924caee88d88",
+  "versionId": "094de862-6aa0-4ddc-900d-2d883ec99663",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "d6e5fc8bfddb4709876ab8c26d7324f2fe6be2bf067665dc69fef4ac260d0bef"
