@@ -31,7 +31,7 @@ class AccountMove(models.Model):
         Account = self.env['loyalty.account'].sudo()
         Transaction = self.env['loyalty.transaction'].sudo()
         for move in self.filtered(lambda m: m.move_type == 'out_invoice'):
-            lines = Transaction.search([('move_id', '=', move.id)])
+            lines = Transaction.search([('move_id', '=', move.id), ('type', '!=', 'redeem')])
             current = sum(lines.mapped('points'))
             target = 0
             if move.state == 'posted':
