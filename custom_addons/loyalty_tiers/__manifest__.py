@@ -11,6 +11,7 @@
         'data/loyalty_tier_data.xml',
         'views/loyalty_views.xml',
         'views/portal_templates.xml',
+        'views/account_move_views.xml',
     ],
     'application': True,
     'installable': True,
