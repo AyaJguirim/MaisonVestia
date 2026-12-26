@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Attribut Taille -->
+    <record id="attr_size" model="product.attribute">
+        <field name="name">Taille</field>
+        <field name="create_variant">always</field>
+        <field name="display_type">pills</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="size_xs" model="product.attribute.value">
+        <field name="name">XS</field>
+        <field name="attribute_id" ref="attr_size"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="size_s" model="product.attribute.value">
+        <field name="name">S</field>
+        <field name="attribute_id" ref="attr_size"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="size_m" model="product.attribute.value">
+        <field name="name">M</field>
+        <field name="attribute_id" ref="attr_size"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="size_l" model="product.attribute.value">
+        <field name="name">L</field>
+        <field name="attribute_id" ref="attr_size"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="size_xl" model="product.attribute.value">
+        <field name="name">XL</field>
+        <field name="attribute_id" ref="attr_size"/>
+        <field name="sequence">5</field>
+    </record>
+
+    <!-- Attribut Couleur (pastilles de couleur sur le site) -->
+    <record id="attr_color" model="product.attribute">
+        <field name="name">Couleur</field>
+        <field name="create_variant">always</field>
+        <field name="display_type">color</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="color_black" model="product.attribute.value">
+        <field name="name">Noir</field>
+        <field name="attribute_id" ref="attr_color"/>
+        <field name="html_color">#000000</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="color_white" model="product.attribute.value">
+        <field name="name">Blanc</field>
+        <field name="attribute_id" ref="attr_color"/>
+        <field name="html_color">#FFFFFF</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="color_beige" model="product.attribute.value">
+        <field name="name">Beige</field>
+        <field name="attribute_id" ref="attr_color"/>
+        <field name="html_color">#D8C3A5</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="color_navy" model="product.attribute.value">
+        <field name="name">Bleu marine</field>
+        <field name="attribute_id" ref="attr_color"/>
+        <field name="html_color">#1F2A44</field>
+        <field name="sequence">4</field>
+    </record>
+
+</odoo>
