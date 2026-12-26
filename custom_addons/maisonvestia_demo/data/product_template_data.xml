@@ -16,6 +16,8 @@
         <field name="description_sale">Robe noire mi-longue, coupe ajustée, idéale pour les soirées.</field>
         <field name="public_categ_ids" eval="[(6, 0, [ref('categ_women')])]"/>
         <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
         <field name="attribute_line_ids" eval="[
             (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_s'), ref('size_m'), ref('size_l')])]}),
             (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_black')])]}),
@@ -30,6 +32,8 @@
         <field name="description_sale">Robe légère en coton à motif fleuri.</field>
         <field name="public_categ_ids" eval="[(6, 0, [ref('categ_women')])]"/>
         <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
         <field name="attribute_line_ids" eval="[
             (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_s'), ref('size_m'), ref('size_l')])]}),
             (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_white'), ref('color_navy')])]}),
@@ -44,6 +48,8 @@
         <field name="description_sale">Jean slim taille haute en denim stretch.</field>
         <field name="public_categ_ids" eval="[(6, 0, [ref('categ_women')])]"/>
         <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
         <field name="attribute_line_ids" eval="[
             (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_xs'), ref('size_s'), ref('size_m'), ref('size_l')])]}),
             (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_navy')])]}),
@@ -60,6 +66,8 @@
         <field name="description_sale">Chemise en lin respirant, manches longues.</field>
         <field name="public_categ_ids" eval="[(6, 0, [ref('categ_men')])]"/>
         <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
         <field name="attribute_line_ids" eval="[
             (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_m'), ref('size_l'), ref('size_xl')])]}),
             (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_white'), ref('color_beige')])]}),
@@ -75,6 +83,8 @@
         <field name="description_sale">Pull en maille fine, col rond.</field>
         <field name="public_categ_ids" eval="[(6, 0, [ref('categ_men')])]"/>
         <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
         <field name="attribute_line_ids" eval="[
             (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_m'), ref('size_l'), ref('size_xl')])]}),
             (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_black'), ref('color_beige')])]}),
@@ -89,6 +99,8 @@
         <field name="description_sale">Pantalon chino en coton, coupe droite.</field>
         <field name="public_categ_ids" eval="[(6, 0, [ref('categ_men')])]"/>
         <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
         <field name="attribute_line_ids" eval="[
             (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_m'), ref('size_l'), ref('size_xl')])]}),
             (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_beige'), ref('color_black')])]}),
@@ -105,6 +117,8 @@
         <field name="description_sale">Sac à main en cuir véritable.</field>
         <field name="public_categ_ids" eval="[(6, 0, [ref('categ_accessories')])]"/>
         <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
         <field name="attribute_line_ids" eval="[
             (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_black'), ref('color_beige')])]}),
         ]"/>
@@ -119,6 +133,8 @@
         <field name="description_sale">Écharpe chaude en laine, taille unique.</field>
         <field name="public_categ_ids" eval="[(6, 0, [ref('categ_accessories')])]"/>
         <field name="is_published" eval="True"/>
+        <field name="allow_out_of_stock_order" eval="False"/>
+        <field name="show_availability" eval="True"/>
     </record>
 
 </odoo>

@@ -15,7 +15,7 @@ Données de démonstration reproductibles du projet MaisonVestia :
     "author": "Groupe MaisonVestia (Membre B)",
     "category": "Website/Website",
     "license": "LGPL-3",
-    "depends": ["website_sale", "sale_management", "stock", "account"],
+    "depends": ["website_sale", "website_sale_stock", "sale_management", "stock", "account"],
     "data": [
         "data/product_attribute_data.xml",
         "data/product_public_category_data.xml",
