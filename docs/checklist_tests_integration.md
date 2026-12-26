@@ -5,7 +5,7 @@ Remplir « Obtenu » et « Statut » (OK / KO), et ajouter la capture (sans secr
 ## A. Scénario complet
 | N° | Test | Attendu | Obtenu | Statut | Capture |
 |---|---|---|---|---|---|
-| A1 | Visiteur ouvre le site, le widget de chat s'affiche | Bulle de chat visible | | | |
+| A1 | Visiteur ouvre le site, le widget de chat s'affiche | Bulle de chat visible | Widget visible et dialogue fonctionnel| OK| |
 | A2 | « Avez-vous la robe noire en taille M ? » | Disponibilité, prix, alternative si rupture | | | |
 | A3 | Client connecté passe une commande | Commande créée dans Odoo | | | |
 | A4 | Facture payée | Points ajoutés (1 point par 10 TND, une seule fois) | | | |
@@ -14,7 +14,7 @@ Remplir « Obtenu » et « Statut » (OK / KO), et ajouter la capture (sans secr
 | A7 | E-mail de félicitations | E-mail reçu, bon niveau, bon nom | | | |
 | A8 | Note dans le chatter du client | Note « Niveau X vers Y » visible | | | |
 | A9 | Chatbot : « Combien de points ai-je ? » | Solde et niveau corrects | | | |
-| A10 | Panier abandonné | E-mail de relance, panier marqué relancé | | | |
+| A10 | Panier abandonné | E-mail de relance, panier marqué relancé | Email reçu pour S00003, panier marqué reminder_sent = True| OK| |
 
 ## B. Sécurité
 | N° | Test | Attendu | Obtenu | Statut | Capture |
@@ -34,7 +34,7 @@ Remplir « Obtenu » et « Statut » (OK / KO), et ajouter la capture (sans secr
 | C2 | Facture annulée ou avoir | Points non attribués ou retirés | | | |
 | C3 | Seuil exactement atteint | Niveau supérieur attribué | | | |
 | C4 | Même facture traitée deux fois | Points attribués une seule fois | | | |
-| C5 | Relance des paniers exécutée deux fois | Aucun doublon d'e-mail | | | |
+| C5 | Relance des paniers exécutée deux fois | Aucun doublon d'e-mail | Deuxième exécution : done 0, aucun nouveau panier traité ni deuxième relance constatée| OK| |
 | C6 | Gemini indisponible (workflow n°3) | E-mail envoyé avec le texte de secours | | | |
 | C7 | Article en rupture | Alternative proposée par le chatbot | | | |
 | C8 | n8n arrêté pendant un paiement | Facture et paiement non bloqués | | | |
