@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clients de test. Leurs comptes portail sont créés dans hooks.py. -->
+<odoo noupdate="1">
+
+    <record id="partner_client1" model="res.partner">
+        <field name="name">Sami Ben Ali</field>
+        <field name="email">client1@example.com</field>
+        <field name="phone">+216 20 000 001</field>
+        <field name="city">Sousse</field>
+        <field name="country_id" ref="base.tn"/>
+    </record>
+
+    <record id="partner_client2" model="res.partner">
+        <field name="name">Ines Trabelsi</field>
+        <field name="email">client2@example.com</field>
+        <field name="phone">+216 20 000 002</field>
+        <field name="city">Monastir</field>
+        <field name="country_id" ref="base.tn"/>
+    </record>
+
+    <record id="partner_client3" model="res.partner">
+        <field name="name">Youssef Haddad</field>
+        <field name="email">client3@example.com</field>
+        <field name="phone">+216 20 000 003</field>
+        <field name="city">Mahdia</field>
+        <field name="country_id" ref="base.tn"/>
+    </record>
+
+</odoo>

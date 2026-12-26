@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Produits MaisonVestia. Le stock de chaque variante est fixé dans hooks.py.
+    type = consu + is_storable = True : produit suivi en stock (Odoo 18/19).
+-->
+<odoo noupdate="1">
+
+    <!-- ===== FEMME ===== -->
+
+    <!-- Cas du scénario type : robe noire, M en stock, S en rupture -->
+    <record id="product_black_dress" model="product.template">
+        <field name="name">Robe noire</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">129.0</field>
+        <field name="description_sale">Robe noire mi-longue, coupe ajustée, idéale pour les soirées.</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('categ_women')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_s'), ref('size_m'), ref('size_l')])]}),
+            (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_black')])]}),
+        ]"/>
+    </record>
+
+    <record id="product_summer_dress" model="product.template">
+        <field name="name">Robe d'été fleurie</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">89.0</field>
+        <field name="description_sale">Robe légère en coton à motif fleuri.</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('categ_women')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_s'), ref('size_m'), ref('size_l')])]}),
+            (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_white'), ref('color_navy')])]}),
+        ]"/>
+    </record>
+
+    <record id="product_slim_jeans" model="product.template">
+        <field name="name">Jean slim</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">99.0</field>
+        <field name="description_sale">Jean slim taille haute en denim stretch.</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('categ_women')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_xs'), ref('size_s'), ref('size_m'), ref('size_l')])]}),
+            (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_navy')])]}),
+        ]"/>
+    </record>
+
+    <!-- ===== HOMME ===== -->
+
+    <record id="product_linen_shirt" model="product.template">
+        <field name="name">Chemise en lin</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">79.0</field>
+        <field name="description_sale">Chemise en lin respirant, manches longues.</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('categ_men')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_m'), ref('size_l'), ref('size_xl')])]}),
+            (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_white'), ref('color_beige')])]}),
+        ]"/>
+    </record>
+
+    <!-- Cas de test : article en rupture totale -->
+    <record id="product_crew_sweater" model="product.template">
+        <field name="name">Pull col rond</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">95.0</field>
+        <field name="description_sale">Pull en maille fine, col rond.</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('categ_men')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_m'), ref('size_l'), ref('size_xl')])]}),
+            (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_black'), ref('color_beige')])]}),
+        ]"/>
+    </record>
+
+    <record id="product_chino" model="product.template">
+        <field name="name">Pantalon chino</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">85.0</field>
+        <field name="description_sale">Pantalon chino en coton, coupe droite.</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('categ_men')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_size'), 'value_ids': [(6, 0, [ref('size_m'), ref('size_l'), ref('size_xl')])]}),
+            (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_beige'), ref('color_black')])]}),
+        ]"/>
+    </record>
+
+    <!-- ===== ACCESSOIRES ===== -->
+
+    <record id="product_leather_bag" model="product.template">
+        <field name="name">Sac en cuir</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">149.0</field>
+        <field name="description_sale">Sac à main en cuir véritable.</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('categ_accessories')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_color'), 'value_ids': [(6, 0, [ref('color_black'), ref('color_beige')])]}),
+        ]"/>
+    </record>
+
+    <!-- Produit simple, sans variante -->
+    <record id="product_wool_scarf" model="product.template">
+        <field name="name">Écharpe en laine</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">45.0</field>
+        <field name="description_sale">Écharpe chaude en laine, taille unique.</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('categ_accessories')])]"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+</odoo>
