@@ -80,7 +80,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const d = $json.body;\nconst rank = { Bronze: 1, Argent: 2, Or: 3 };\nconst promotion = (rank[d.new_tier] || 0) > (rank[d.old_tier] || 0);\n\nconst avantages = {\n  Bronze: \"l'accès au programme de fidélité MaisonVestia\",\n  Argent: \"une remise fidélité sur vos prochaines commandes\",\n  Or: \"notre remise fidélité maximale et un accès prioritaire à nos nouveautés\"\n};\n\nconst prenom = (d.name || \"cher client\").split(\" \")[0];\nconst sujet = promotion\n  ? `Félicitations ${prenom}, vous êtes maintenant niveau ${d.new_tier} !`\n  : `Votre niveau fidélité MaisonVestia : ${d.new_tier}`;\n\nconst html = `<p>Bonjour ${prenom},</p>\n<p>Bonne nouvelle : avec ${d.points} points, vous passez du niveau <b>${d.old_tier}</b> au niveau <b>${d.new_tier}</b> !</p>\n<p>Vos avantages : ${avantages[d.new_tier] || \"vos avantages fidélité\"}.</p>\n<p>Merci pour votre confiance,<br>L'équipe MaisonVestia</p>`;\n\nreturn { json: { ...d, promotion, sujet, html, avantage: avantages[d.new_tier] || \"vos avantages fidélité\" } };"
+        "jsCode": "const d = $json.body;\nconst rank = { Bronze: 1, Argent: 2, Or: 3 };\nconst promotion = (rank[d.new_tier] || 0) > (rank[d.old_tier] || 0);\n\nconst statuts = {\n  Bronze: \"membre du programme de fidélité MaisonVestia\",\n  Argent: \"client fidèle de niveau Argent\",\n  Or: \"client privilégié de niveau Or, notre plus haut niveau\"\n};\nconst avantage = `vos ${d.points} points sont utilisables en remise sur vos factures (10 points = 1 TND)`;\n\nconst prenom = (d.name || \"cher client\").split(\" \")[0];\nconst sujet = promotion\n  ? `Félicitations ${prenom}, vous êtes maintenant niveau ${d.new_tier} !`\n  : `Mise à jour de votre niveau fidélité MaisonVestia`;\n\nconst intro = promotion\n  ? `<p>Bonne nouvelle : avec ${d.points} points, vous passez du niveau <b>${d.old_tier}</b> au niveau <b>${d.new_tier}</b> !</p>`\n  : `<p>Suite à un ajustement de vos factures, votre niveau passe de <b>${d.old_tier}</b> à <b>${d.new_tier}</b>. Votre solde est de ${d.points} points.</p>`;\n\nconst html = `<p>Bonjour ${prenom},</p>\n${intro}\n<p>Vous êtes ${statuts[d.new_tier] || \"membre du programme de fidélité\"} : ${avantage}.</p>\n<p>Merci pour votre confiance,<br>L'équipe MaisonVestia</p>`;\n\nreturn { json: { ...d, promotion, sujet, html, avantage } };"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -125,7 +125,7 @@
     },
     {
       "parameters": {
-        "fromEmail": "jguirimaya24@gmail.com",
+        "fromEmail": "MaisonVestia <noreply@maisonvestia.local>",
         "toEmail": "={{ $json.email }}",
         "subject": "={{ $json.sujet }}",
         "html": "={{ $json.html }}",
@@ -196,7 +196,7 @@
         "messages": {
           "values": [
             {
-              "content": "=Tu es l'assistant de la boutique de vêtements MaisonVestia. Rédige le corps d'un e-mail en français pour le client {{ $json.name }} qui passe du niveau {{ $json.old_tier }} au niveau {{ $json.new_tier }} avec {{ $json.points }} points ({{ $json.promotion ? \"promotion\" : \"changement de niveau\" }}). Ton chaleureux et élégant, 3 à 4 phrases courtes, mentionne cet avantage : {{ $json.avantage }}. Réponds uniquement avec du HTML simple (balises <p> et <b>), sans markdown, sans objet, sans bloc de code."
+              "content": "=Tu es l'assistant de la boutique de vêtements MaisonVestia. Rédige le corps d'un e-mail en français pour le client {{ $json.name }}. {{ $json.promotion ? \"Il passe du niveau \" + $json.old_tier + \" au niveau \" + $json.new_tier + \" : félicite-le chaleureusement.\" : \"Son niveau passe de \" + $json.old_tier + \" à \" + $json.new_tier + \" suite à un ajustement de ses factures : informe-le avec bienveillance, sans le féliciter.\" }} Il a {{ $json.points }} points. Précise uniquement ceci comme avantage : {{ $json.avantage }}. N'invente aucune autre remise, offre ni pourcentage. 3 à 4 phrases courtes. Réponds uniquement en HTML simple (balises <p> et <b>), sans markdown, sans objet, sans bloc de code."
             }
           ]
         },
@@ -327,7 +327,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "ec68cc83-b4c8-4d58-a80b-011e476816f4",
+  "versionId": "f5ecc8fd-9ab3-4685-a8e3-3d31e23a6543",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "47f0b03ff01ca9de129e78f54291b16e89f8c21deb2b21603a6f7ad6d16eec68"
