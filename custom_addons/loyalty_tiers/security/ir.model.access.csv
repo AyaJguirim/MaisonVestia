@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tier_manager,tier manager,model_loyalty_tier,group_loyalty_manager,1,1,1,1
+access_account_manager,account manager,model_loyalty_account,group_loyalty_manager,1,1,1,1
+access_transaction_manager,transaction manager,model_loyalty_transaction,group_loyalty_manager,1,1,1,1
+access_tier_portal,tier portal,model_loyalty_tier,base.group_portal,1,0,0,0
+access_account_portal,account portal,model_loyalty_account,base.group_portal,1,0,0,0
+access_transaction_portal,transaction portal,model_loyalty_transaction,base.group_portal,1,0,0,0

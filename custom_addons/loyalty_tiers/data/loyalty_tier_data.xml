@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="tier_bronze" model="loyalty.tier">
+        <field name="name">Bronze</field>
+        <field name="min_points">0</field>
+        <field name="discount">0</field>
+    </record>
+    <record id="tier_silver" model="loyalty.tier">
+        <field name="name">Argent</field>
+        <field name="min_points">100</field>
+        <field name="discount">5</field>
+    </record>
+    <record id="tier_gold" model="loyalty.tier">
+        <field name="name">Or</field>
+        <field name="min_points">500</field>
+        <field name="discount">10</field>
+    </record>
+</odoo>

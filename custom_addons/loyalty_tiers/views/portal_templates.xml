@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_points" name="Mes points">
+        <t t-call="portal.portal_layout">
+            <h3>Mes points</h3>
+            <p>Solde : <strong t-out="account.points or 0"/> points</p>
+            <p>Niveau : <strong t-out="account.tier_id.name or 'Bronze'"/></p>
+            <table class="table" t-if="account.transaction_ids">
+                <tr><th>Date</th><th>Type</th><th>Points</th></tr>
+                <tr t-foreach="account.transaction_ids" t-as="line">
+                    <td><span t-field="line.date"/></td>
+                    <td t-out="labels[line.type]"/>
+                    <td t-out="line.points"/>
+                </tr>
+            </table>
+        </t>
+    </template>
+</odoo>

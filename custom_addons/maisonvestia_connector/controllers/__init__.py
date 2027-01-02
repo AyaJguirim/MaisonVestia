@@ -1,2 +1,2 @@
-from . import relay
 from . import chat
+from . import relay

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_loyalty_manager" model="res.groups">
+        <field name="name">Responsable fidélité</field>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="rule_account_portal" model="ir.rule">
+        <field name="name">Portail : son compte uniquement</field>
+        <field name="model_id" ref="model_loyalty_account"/>
+        <field name="domain_force">[('partner_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+
+    <record id="rule_transaction_portal" model="ir.rule">
+        <field name="name">Portail : ses transactions uniquement</field>
+        <field name="model_id" ref="model_loyalty_transaction"/>
+        <field name="domain_force">[('account_id.partner_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="categ_women" model="product.public.category">
+        <field name="name">Femme</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="categ_men" model="product.public.category">
+        <field name="name">Homme</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="categ_accessories" model="product.public.category">
+        <field name="name">Accessoires</field>
+        <field name="sequence">3</field>
+    </record>
+
+</odoo>
